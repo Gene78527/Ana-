@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz 12 Ana 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      height: 100vh;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      margin-top: 80px;
+      animation: pop 1s ease-out forwards;
+      text-shadow: 2px 2px 5px #ff69b4;
+    }
+
+    p {
+      font-size: 1.3em;
+      margin-top: 20px;
+      animation: fade 2s ease-in-out;
+    }
+
+    .boton {
+      background: #fff;
+      color: #ff6f91;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1em;
+      margin-top: 40px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .boton:hover {
+      transform: scale(1.1);
+      background: #ffe6eb;
+    }
+
+    .hearts, .confetti {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .confetti {
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      animation: fallConfetti 5s linear infinite;
+    }
+
+    @keyframes fallConfetti {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fade {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="corazones"></div>
+
+  <h1>🎉 ¡Feliz Cumpleaños, Ana! 🎂</h1>
+  <p>Hoy cumples 12 añitos y cada año estás más linda y grandecita 💖<br>¡Te deseo de corazón que tu día sea muy divertido y lleno de alegría!</p>
+
+  <button class="boton" onclick="tirarCorazones()">Haz Click Princesa 💫</button>
+
+  <script>
+    // Confeti automático
+    const colores = ['#fce38a', '#f38181', '#ff9a9e', '#fad0c4', '#a18cd1', '#fbc2eb'];
+    for (let i = 0; i < 100; i++) {
+      let confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = Math.random() * -100 + 'px';
+      confetti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      confetti.style.opacity = Math.random();
+      document.body.appendChild(confetti);
+    }
+
+    // Función de corazones
+    function tirarCorazones() {
+      const contenedor = document.getElementById("corazones");
+      for (let i = 0; i < 40; i++) {
+        let corazon = document.createElement("div");
+        corazon.innerHTML = "💖";
+        corazon.style.position = "absolute";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.top = Math.random() * 100 + "vh";
+        corazon.style.fontSize = (Math.random() * 30 + 20) + "px";
+        corazon.style.animation = "fall 3s ease-out forwards";
+        contenedor.appendChild(corazon);
+
+        setTimeout(() => corazon.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
